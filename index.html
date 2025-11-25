@@ -42,6 +42,7 @@
     }
   </script>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
     body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; background-color: #0f172a; color: #e2e8f0; }
     .hide-scroll::-webkit-scrollbar { display: none; } .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
     .tap-effect:active { transform: scale(0.95); }
@@ -49,18 +50,178 @@
     .digital-font { font-variant-numeric: tabular-nums; letter-spacing: -1px; font-weight: 700; }
     .bg-gradient-animate { background: linear-gradient(-45deg, #0f172a, #1e1b4b, #172554, #0f172a); background-size: 400% 400%; animation: gradientBG 15s ease infinite; }
     @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-    #toast { visibility: hidden; opacity: 0; transform: translate(-50%, 20px); transition: all 0.3s; }
-    #toast.show { visibility: visible; opacity: 1; transform: translate(-50%, 0); }
+    
+    /* Input styles for setup */
+    .setup-input {
+        background: rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: white;
+        border-radius: 0.5rem;
+        padding: 0.5rem;
+        width: 100%;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+    .setup-input:focus {
+        border-color: #3b82f6;
+    }
   </style>
 </head>
 <body class="bg-gradient-animate h-screen flex flex-col overflow-hidden relative text-white">
 
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-24 left-1/2 glass-panel text-white px-6 py-3 rounded-full shadow-2xl z-[80] font-medium text-sm text-center whitespace-nowrap pointer-events-none flex items-center gap-2 border-neon-blue/30">
-    <span id="toast-msg">Notification</span>
+  <!-- SETUP SCREEN -->
+  <div id="setup-screen" class="absolute inset-0 z-[100] bg-slate-900 flex flex-col items-center justify-center p-4 overflow-y-auto hidden">
+      <div class="max-w-md w-full glass-panel p-6 rounded-2xl border-neon-blue/30 shadow-2xl my-auto">
+          <div class="text-center mb-6">
+              <h1 class="text-2xl font-black text-white uppercase tracking-wider">Настройка Турнира</h1>
+              <p class="text-gray-400 text-sm mt-1">Введите названия команд и имена игроков</p>
+          </div>
+          
+          <div class="space-y-4 mb-6">
+              <!-- Team A -->
+              <div class="p-3 bg-blue-500/10 border border-blue-500/30 rounded-xl">
+                  <div class="flex justify-between items-center mb-2">
+                      <span class="font-black text-blue-400">Команда A</span>
+                      <span class="text-[10px] text-gray-500 uppercase tracking-widest">Синие</span>
+                  </div>
+                  <div class="space-y-2">
+                      <input id="setup-name-A" type="text" class="setup-input font-bold" placeholder="Короткое (напр. А&О)" value="А&О">
+                      <input id="setup-full-A" type="text" class="setup-input text-sm text-gray-300" placeholder="Полное (напр. Артур & Оля)" value="Артур & Оля">
+                  </div>
+              </div>
+              
+              <!-- Team B -->
+              <div class="p-3 bg-indigo-500/10 border border-indigo-500/30 rounded-xl">
+                  <div class="flex justify-between items-center mb-2">
+                      <span class="font-black text-indigo-400">Команда B</span>
+                      <span class="text-[10px] text-gray-500 uppercase tracking-widest">Индиго</span>
+                  </div>
+                  <div class="space-y-2">
+                      <input id="setup-name-B" type="text" class="setup-input font-bold" placeholder="Короткое (напр. Р&П)" value="Р&П">
+                      <input id="setup-full-B" type="text" class="setup-input text-sm text-gray-300" placeholder="Полное (напр. Родик & Полин)" value="Родик & Полин">
+                  </div>
+              </div>
+
+              <!-- Team C -->
+              <div class="p-3 bg-purple-500/10 border border-purple-500/30 rounded-xl">
+                  <div class="flex justify-between items-center mb-2">
+                      <span class="font-black text-purple-400">Команда C</span>
+                      <span class="text-[10px] text-gray-500 uppercase tracking-widest">Фиолетовые</span>
+                  </div>
+                  <div class="space-y-2">
+                      <input id="setup-name-C" type="text" class="setup-input font-bold" placeholder="Короткое (напр. Н&М)" value="Н&М">
+                      <input id="setup-full-C" type="text" class="setup-input text-sm text-gray-300" placeholder="Полное (напр. Николя & Маня)" value="Николя & Маня">
+                  </div>
+              </div>
+
+              <!-- Team D -->
+              <div class="p-3 bg-orange-500/10 border border-orange-500/30 rounded-xl">
+                  <div class="flex justify-between items-center mb-2">
+                      <span class="font-black text-orange-400">Команда D</span>
+                      <span class="text-[10px] text-gray-500 uppercase tracking-widest">Оранжевые</span>
+                  </div>
+                  <div class="space-y-2">
+                      <input id="setup-name-D" type="text" class="setup-input font-bold" placeholder="Короткое (напр. С&К)" value="С&К">
+                      <input id="setup-full-D" type="text" class="setup-input text-sm text-gray-300" placeholder="Полное (напр. Старый & Кондр)" value="Старый & Кондр">
+                  </div>
+              </div>
+          </div>
+
+          <button id="start-tournament-btn" class="w-full py-4 bg-gradient-to-r from-neon-blue to-neon-purple rounded-xl font-black text-white text-lg hover:opacity-90 transition-opacity shadow-lg shadow-blue-500/20 tap-effect">
+              🚀 НАЧАТЬ ТУРНИР
+          </button>
+      </div>
   </div>
 
-  <!-- Rules Modal -->
+  <!-- MAIN APP (Hidden initially) -->
+  <div id="main-app" class="flex flex-col h-full hidden">
+      <!-- HEADER -->
+      <header class="glass-panel border-b-0 z-20 flex-none bg-slate-900/80">
+        <div class="px-4 py-3 flex justify-between items-center border-b border-white/5">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-neon-blue to-purple-600 flex items-center justify-center font-black text-xs">KP</div>
+                <div class="leading-none">
+                    <div class="text-xs font-bold text-gray-400">KONDR PADEL</div>
+                    <div class="text-sm font-black text-white">ULTIMATE 2025</div>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                 <button id="rules-btn" class="p-2 bg-white/5 rounded-lg text-lg tap-effect border border-white/10 text-gray-300">ℹ️</button>
+                 <button id="share-btn" class="p-2 bg-white/5 rounded-lg text-lg tap-effect">📸</button>
+                 <button id="reset-btn-trigger" class="p-2 bg-white/5 rounded-lg text-lg tap-effect">♻️</button>
+            </div>
+        </div>
+        <!-- Team Legend -->
+        <div class="px-4 py-2 overflow-x-auto hide-scroll whitespace-nowrap flex gap-2 bg-black/20" id="header-legend">
+           <!-- Generated dynamically -->
+        </div>
+      </header>
+
+      <!-- WARMUP TIMER -->
+      <div class="p-3 flex items-center justify-between bg-slate-900/50 border-b border-white/5">
+          <div class="flex items-center gap-3">
+              <div class="text-3xl font-black font-mono text-white digital-font tracking-wider" id="warmup-display">10:00</div>
+              <div class="text-[10px] font-bold text-gray-400 uppercase leading-tight">Разминка<br>общая</div>
+          </div>
+          <div class="flex gap-2">
+              <button onclick="toggleWarmup()" id="warmup-btn" class="px-6 py-2 bg-slate-700 rounded-lg font-bold text-xs text-white hover:bg-slate-600 tap-effect border border-white/10">▶️ СТАРТ</button>
+              <button onclick="resetWarmup()" class="px-4 py-2 bg-slate-800 rounded-lg text-gray-400 hover:bg-slate-700 tap-effect border border-white/10">↺</button>
+          </div>
+      </div>
+
+      <!-- CONTENT -->
+      <main class="flex-1 overflow-y-auto p-3 max-w-5xl mx-auto w-full space-y-6 pb-24">
+        <!-- MATCHES -->
+        <div id="matches-container" class="space-y-4"></div>
+
+        <!-- FINALS -->
+        <div id="playoffs-section" class="hidden flex-col gap-4 pt-4 border-t border-white/10">
+              <div class="text-center"><span class="text-xs font-black text-yellow-500 uppercase tracking-[0.2em] bg-yellow-500/10 px-3 py-1 rounded-full border border-yellow-500/20">Финалы</span></div>
+            <div id="finals-container" class="space-y-4"></div>
+        </div>
+
+        <!-- CAPTURE TARGET (Standings) -->
+        <div id="capture-target" class="glass-panel rounded-xl overflow-hidden border border-white/10 mt-6 bg-[#0f172a] relative">
+            <div id="screenshot-header" class="hidden p-4 bg-gradient-to-r from-blue-900 to-slate-900 text-center border-b border-white/10">
+                 <div class="text-2xl font-black text-white tracking-widest">KONDR PADEL</div>
+                 <div class="text-xs text-blue-300">BIRTHDAY 2025 RESULTS</div>
+            </div>
+            <!-- Podium -->
+            <div id="screenshot-podium" class="hidden flex-row justify-center gap-2 pt-4 pb-2 bg-[#0f172a]">
+                 <div class="flex flex-col items-center justify-end w-1/3">
+                     <div class="text-[10px] text-gray-400 font-bold mb-1">🥈 SILVER</div>
+                     <div class="w-full bg-slate-700 h-16 rounded-t-lg flex items-center justify-center text-center px-1 border-t-4 border-slate-400"><span id="podium-silver" class="text-xs font-bold text-white">TBD</span></div>
+                 </div>
+                 <div class="flex flex-col items-center justify-end w-1/3">
+                     <div class="text-xl mb-1">👑</div>
+                     <div class="text-[10px] text-yellow-400 font-bold mb-1">🥇 GOLD</div>
+                     <div class="w-full bg-yellow-900/40 h-24 rounded-t-lg flex items-center justify-center text-center px-1 border-t-4 border-yellow-400 relative overflow-hidden">
+                         <div class="absolute inset-0 bg-yellow-400/10 animate-pulse"></div>
+                         <span id="podium-gold" class="text-sm font-black text-white z-10">TBD</span>
+                     </div>
+                 </div>
+                 <div class="flex flex-col items-center justify-end w-1/3">
+                     <div class="text-[10px] text-orange-400 font-bold mb-1">🥉 BRONZE</div>
+                     <div class="w-full bg-orange-900/40 h-12 rounded-t-lg flex items-center justify-center text-center px-1 border-t-4 border-orange-500"><span id="podium-bronze" class="text-xs font-bold text-white">TBD</span></div>
+                 </div>
+            </div>
+
+            <div class="bg-white/5 px-4 py-2 text-[10px] font-bold uppercase text-gray-500 tracking-widest flex justify-between">
+                <span>Турнирная таблица</span>
+                <span class="text-neon-blue">LIVE</span>
+            </div>
+            <table class="w-full text-xs">
+                <thead class="text-gray-500 border-b border-white/5">
+                    <tr><th class="py-2 text-center w-8">#</th><th class="text-left">Команда</th><th class="text-center w-8">И</th><th class="text-center w-8">В</th><th class="text-center w-10">РГ</th><th class="text-center w-10 text-neon-blue">О</th></tr>
+                </thead>
+                <tbody id="standings-body" class="divide-y divide-white/5 text-gray-300 font-medium"></tbody>
+            </table>
+            <div id="screenshot-footer" class="hidden p-2 text-center text-[8px] text-gray-600 uppercase bg-[#0f172a]">Generated by Kondr System</div>
+        </div>
+      </main>
+  </div>
+
+  <!-- MODALS -->
   <div id="rules-modal" class="fixed inset-0 bg-black/80 z-[90] hidden flex items-center justify-center p-4 backdrop-blur-md">
     <div class="glass-panel bg-slate-900 rounded-2xl shadow-2xl p-6 w-full max-w-sm border border-white/10 relative">
       <button id="close-rules" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl font-bold">✕</button>
@@ -78,11 +239,10 @@
     </div>
   </div>
 
-  <!-- Reset Modal -->
   <div id="reset-modal" class="fixed inset-0 bg-black/80 z-[90] hidden flex items-center justify-center p-4 backdrop-blur-md">
     <div class="glass-panel bg-slate-900 rounded-2xl shadow-2xl p-6 w-full max-w-xs border border-white/10">
       <h3 class="text-lg font-bold text-white mb-2">Полный сброс</h3>
-      <p class="text-sm text-gray-400 mb-6">Удалить все результаты и таймеры?</p>
+      <p class="text-sm text-gray-400 mb-6">Это удалит все счета и вернет экран выбора команд.</p>
       <div class="flex gap-3">
         <button id="modal-cancel" class="flex-1 py-3 bg-white/5 text-gray-300 font-bold rounded-xl">Отмена</button>
         <button id="modal-confirm" class="flex-1 py-3 bg-red-600 text-white font-bold rounded-xl">Сброс</button>
@@ -90,7 +250,6 @@
     </div>
   </div>
 
-  <!-- Stop Match Modal -->
   <div id="stop-match-modal" class="fixed inset-0 bg-black/80 z-[90] hidden flex items-center justify-center p-4 backdrop-blur-md">
     <div class="glass-panel bg-slate-900 rounded-2xl shadow-2xl p-6 w-full max-w-xs border border-white/10">
       <h3 class="text-lg font-bold text-white mb-2">Сброс времени?</h3>
@@ -102,7 +261,6 @@
     </div>
   </div>
 
-  <!-- Photo Modal -->
   <div id="photo-modal" class="fixed inset-0 bg-black/90 z-[70] hidden flex flex-col items-center justify-center p-4 backdrop-blur-md">
     <div class="w-full max-w-md flex flex-col gap-4 relative">
         <div class="flex justify-between items-center text-white">
@@ -114,104 +272,14 @@
     </div>
   </div>
 
-  <!-- Loader -->
   <div id="screenshot-loader" class="fixed inset-0 bg-black/90 z-[90] hidden flex flex-col items-center justify-center p-4 backdrop-blur-md">
     <div class="animate-spin rounded-full h-12 w-12 border-4 border-neon-blue border-t-transparent mb-4"></div>
     <div class="text-white font-bold text-lg tracking-wider">GENERATING...</div>
   </div>
 
-  <!-- HEADER -->
-  <header class="glass-panel border-b-0 z-20 flex-none bg-slate-900/80">
-    <div class="px-4 py-3 flex justify-between items-center border-b border-white/5">
-        <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-neon-blue to-purple-600 flex items-center justify-center font-black text-xs">KP</div>
-            <div class="leading-none">
-                <div class="text-xs font-bold text-gray-400">KONDR PADEL</div>
-                <div class="text-sm font-black text-white">ULTIMATE 2025</div>
-            </div>
-        </div>
-        <div class="flex gap-2">
-             <button id="rules-btn" class="p-2 bg-white/5 rounded-lg text-lg tap-effect border border-white/10 text-gray-300">ℹ️</button>
-             <button id="share-btn" class="p-2 bg-white/5 rounded-lg text-lg tap-effect">📸</button>
-             <button id="reset-btn-trigger" class="p-2 bg-white/5 rounded-lg text-lg tap-effect">♻️</button>
-        </div>
-    </div>
-    <!-- Team Legend -->
-    <div class="px-4 py-2 overflow-x-auto hide-scroll whitespace-nowrap flex gap-2 bg-black/20">
-      <div class="px-3 py-1 rounded bg-blue-500/10 border border-blue-500/30 flex items-center gap-2"><span class="font-black text-blue-400">A</span><span class="text-[10px] text-gray-300">Артур / Оля</span></div>
-      <div class="px-3 py-1 rounded bg-indigo-500/10 border border-indigo-500/30 flex items-center gap-2"><span class="font-black text-indigo-400">B</span><span class="text-[10px] text-gray-300">Родик / Полин</span></div>
-      <div class="px-3 py-1 rounded bg-purple-500/10 border border-purple-500/30 flex items-center gap-2"><span class="font-black text-purple-400">C</span><span class="text-[10px] text-gray-300">Николя / Маня</span></div>
-      <div class="px-3 py-1 rounded bg-orange-500/10 border border-orange-500/30 flex items-center gap-2"><span class="font-black text-orange-400">D</span><span class="text-[10px] text-gray-300">Старый / Кондр</span></div>
-    </div>
-  </header>
-
-  <!-- WARMUP TIMER -->
-  <div class="p-3 flex items-center justify-between bg-slate-900/50 border-b border-white/5">
-      <div class="flex items-center gap-3">
-          <div class="text-3xl font-black font-mono text-white digital-font tracking-wider" id="warmup-display">10:00</div>
-          <div class="text-[10px] font-bold text-gray-400 uppercase leading-tight">Разминка<br>общая</div>
-      </div>
-      <div class="flex gap-2">
-          <button onclick="toggleWarmup()" id="warmup-btn" class="px-6 py-2 bg-slate-700 rounded-lg font-bold text-xs text-white hover:bg-slate-600 tap-effect border border-white/10">▶️ СТАРТ</button>
-          <button onclick="resetWarmup()" class="px-4 py-2 bg-slate-800 rounded-lg text-gray-400 hover:bg-slate-700 tap-effect border border-white/10">↺</button>
-      </div>
-  </div>
-
-  <!-- CONTENT -->
-  <main class="flex-1 overflow-y-auto p-3 max-w-5xl mx-auto w-full space-y-6 pb-24">
-
-    <!-- MATCHES -->
-    <div id="matches-container" class="space-y-4"></div>
-
-    <!-- FINALS -->
-    <div id="playoffs-section" class="hidden flex-col gap-4 pt-4 border-t border-white/10">
-         <div class="text-center"><span class="text-xs font-black text-yellow-500 uppercase tracking-[0.2em] bg-yellow-500/10 px-3 py-1 rounded-full border border-yellow-500/20">Финалы</span></div>
-        <div id="finals-container" class="space-y-4"></div>
-    </div>
-
-    <!-- CAPTURE TARGET (Standings) -->
-    <div id="capture-target" class="glass-panel rounded-xl overflow-hidden border border-white/10 mt-6 bg-[#0f172a] relative">
-        <div id="screenshot-header" class="hidden p-4 bg-gradient-to-r from-blue-900 to-slate-900 text-center border-b border-white/10">
-             <div class="text-2xl font-black text-white tracking-widest">KONDR PADEL</div>
-             <div class="text-xs text-blue-300">BIRTHDAY 2025 RESULTS</div>
-        </div>
-        <!-- Podium -->
-        <div id="screenshot-podium" class="hidden flex-row justify-center gap-2 pt-4 pb-2 bg-[#0f172a]">
-             <div class="flex flex-col items-center justify-end w-1/3">
-                 <div class="text-[10px] text-gray-400 font-bold mb-1">🥈 SILVER</div>
-                 <div class="w-full bg-slate-700 h-16 rounded-t-lg flex items-center justify-center text-center px-1 border-t-4 border-slate-400"><span id="podium-silver" class="text-xs font-bold text-white">TBD</span></div>
-             </div>
-             <div class="flex flex-col items-center justify-end w-1/3">
-                 <div class="text-xl mb-1">👑</div>
-                 <div class="text-[10px] text-yellow-400 font-bold mb-1">🥇 GOLD</div>
-                 <div class="w-full bg-yellow-900/40 h-24 rounded-t-lg flex items-center justify-center text-center px-1 border-t-4 border-yellow-400 relative overflow-hidden">
-                     <div class="absolute inset-0 bg-yellow-400/10 animate-pulse"></div>
-                     <span id="podium-gold" class="text-sm font-black text-white z-10">TBD</span>
-                 </div>
-             </div>
-             <div class="flex flex-col items-center justify-end w-1/3">
-                 <div class="text-[10px] text-orange-400 font-bold mb-1">🥉 BRONZE</div>
-                 <div class="w-full bg-orange-900/40 h-12 rounded-t-lg flex items-center justify-center text-center px-1 border-t-4 border-orange-500"><span id="podium-bronze" class="text-xs font-bold text-white">TBD</span></div>
-             </div>
-        </div>
-
-        <div class="bg-white/5 px-4 py-2 text-[10px] font-bold uppercase text-gray-500 tracking-widest flex justify-between">
-            <span>Турнирная таблица</span>
-            <span class="text-neon-blue">LIVE</span>
-        </div>
-        <table class="w-full text-xs">
-            <thead class="text-gray-500 border-b border-white/5">
-                <tr><th class="py-2 text-center w-8">#</th><th class="text-left">Команда</th><th class="text-center w-8">И</th><th class="text-center w-8">В</th><th class="text-center w-10">РГ</th><th class="text-center w-10 text-neon-blue">О</th></tr>
-            </thead>
-            <tbody id="standings-body" class="divide-y divide-white/5 text-gray-300 font-medium"></tbody>
-        </table>
-        <div id="screenshot-footer" class="hidden p-2 text-center text-[8px] text-gray-600 uppercase bg-[#0f172a]">Generated by Kondr System</div>
-    </div>
-  </main>
-
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      const STORAGE_KEY = "kondr_ultimate_v100"; 
+      const STORAGE_KEY = "kondr_ultimate_v101"; 
       const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
       function playSound(type) {
@@ -222,11 +290,12 @@
         else if (type === 'siren') { osc.type = 'sawtooth'; osc.frequency.setValueAtTime(800, audioCtx.currentTime); osc.frequency.linearRampToValueAtTime(400, audioCtx.currentTime+0.5); gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime); gainNode.gain.linearRampToValueAtTime(0, audioCtx.currentTime+1.5); osc.start(); osc.stop(audioCtx.currentTime+1.5); }
       }
 
-      const teams = {
-        A: { name: "А&О", full: "Артур & Оля", color: "text-blue-400", code: "A" },
-        B: { name: "Р&П", full: "Родик & Полинский", color: "text-indigo-400", code: "B" },
-        C: { name: "Н&М", full: "Николя & Манякус", color: "text-purple-400", code: "C" },
-        D: { name: "С&К", full: "Старый & Кондр", color: "text-orange-400", code: "D" }
+      // Default structure, but values will be overwritten by Setup
+      let teams = {
+        A: { name: "", full: "", color: "text-blue-400", code: "A", bg: "bg-blue-500/10", border: "border-blue-500/30" },
+        B: { name: "", full: "", color: "text-indigo-400", code: "B", bg: "bg-indigo-500/10", border: "border-indigo-500/30" },
+        C: { name: "", full: "", color: "text-purple-400", code: "C", bg: "bg-purple-500/10", border: "border-purple-500/30" },
+        D: { name: "", full: "", color: "text-orange-400", code: "D", bg: "bg-orange-500/10", border: "border-orange-500/30" }
       };
       
       const matches = [
@@ -235,14 +304,71 @@
           { id: 5, t1: "A", t2: "D", court: 1 }, { id: 6, t1: "B", t2: "C", court: 2 }
       ];
 
-      let state = { scores: {}, warmup: { time: 600, active: false }, confettiShown: false };
+      let state = { scores: {}, warmup: { time: 600, active: false }, confettiShown: false, teamsConfig: null };
       let globalTicker = null;
       let targetMatchIdForStop = null;
 
       function init() {
         loadState();
-        renderUI();
-        startGlobalTicker();
+        
+        if (!state.teamsConfig) {
+            // Show setup screen if no config
+            document.getElementById('setup-screen').classList.remove('hidden');
+            document.getElementById('main-app').classList.add('hidden');
+        } else {
+            // Apply config and show app
+            applyTeamsConfig(state.teamsConfig);
+            document.getElementById('setup-screen').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            renderUI();
+            startGlobalTicker();
+        }
+      }
+
+      // Setup Logic
+      document.getElementById('start-tournament-btn').onclick = function() {
+          const config = {
+              A: { name: document.getElementById('setup-name-A').value, full: document.getElementById('setup-full-A').value },
+              B: { name: document.getElementById('setup-name-B').value, full: document.getElementById('setup-full-B').value },
+              C: { name: document.getElementById('setup-name-C').value, full: document.getElementById('setup-full-C').value },
+              D: { name: document.getElementById('setup-name-D').value, full: document.getElementById('setup-full-D').value },
+          };
+
+          // Basic validation
+          let empty = false;
+          Object.values(config).forEach(t => { if(!t.name) empty = true; });
+          if(empty && !confirm("У некоторых команд нет названия. Продолжить?")) return;
+
+          state.teamsConfig = config;
+          saveState();
+          
+          applyTeamsConfig(config);
+          
+          document.getElementById('setup-screen').classList.add('hidden');
+          document.getElementById('main-app').classList.remove('hidden');
+          renderUI();
+          startGlobalTicker();
+      }
+
+      function applyTeamsConfig(config) {
+          Object.keys(config).forEach(key => {
+              teams[key].name = config[key].name;
+              teams[key].full = config[key].full;
+          });
+          renderLegend();
+      }
+
+      function renderLegend() {
+          const leg = document.getElementById('header-legend');
+          leg.innerHTML = '';
+          Object.values(teams).forEach(t => {
+              leg.innerHTML += `
+                <div class="px-3 py-1 rounded ${t.bg} border ${t.border} flex items-center gap-2">
+                    <span class="font-black ${t.color}">${t.code}</span>
+                    <span class="text-[10px] text-gray-300">${t.full || t.name}</span>
+                </div>
+              `;
+          });
       }
 
       function loadState() {
@@ -301,7 +427,6 @@
             }
           });
 
-          // Не слишком часто пишем в localStorage
           if (changed && (Date.now() % 5000 < 1000)) saveState();
         }, 1000);
 
@@ -625,6 +750,8 @@
         () => document.getElementById('reset-modal').classList.remove('hidden');
       document.getElementById('modal-cancel').onclick =
         () => document.getElementById('reset-modal').classList.add('hidden');
+      
+      // Full Reset
       document.getElementById('modal-confirm').onclick = () => {
         localStorage.removeItem(STORAGE_KEY);
         location.reload();
